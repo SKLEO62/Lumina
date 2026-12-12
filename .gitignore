@@ -1,18 +1,45 @@
+# Gradle and Kotlin build files
+.gradle/
+.kotlin/
+/build/
+/captures/
+.cxx/
+.externalNativeBuild/
+
+# Android Studio and IntelliJ IDEA
 *.iml
-.gradle
-.kotlin
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+.idea/*
+!.idea/codeStyles/
+!.idea/dictionaries/
+!.idea/runConfigurations/
+!.idea/inspectionProfiles/
 local.properties
-.env
+
+# Android generated and signing files
+/app/build/
+/app/release/
+*.apk
+*.ap_
+*.aab
+*.keystore
+*.jks
 debug.keystore
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs and caches
+*.log
+*.tmp
+*.temp
+.cache/
+
+# AI Studio generated artifacts
+.aistudio/

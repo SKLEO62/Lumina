@@ -9,24 +9,24 @@ import com.example.data.model.LuminaThemeMode
 
 // 1. Obsidian (Default Cosmic Dark)
 private val ObsidianColorScheme = darkColorScheme(
-    primary = Color(0xFF818CF8),
-    onPrimary = Color.Black,
-    primaryContainer = Color(0xFF4F46E5),
+    primary = Color(0xFF8B7CF8),
+    onPrimary = Color(0xFF090B16),
+    primaryContainer = Color(0xFF5B45D8),
     onPrimaryContainer = Color.White,
-    secondary = Color(0xFF06B6D4),
-    onSecondary = Color.Black,
-    secondaryContainer = Color(0xFF0E7490),
+    secondary = Color(0xFF38DDF2),
+    onSecondary = Color(0xFF071219),
+    secondaryContainer = Color(0xFF087B9B),
     onSecondaryContainer = Color.White,
-    tertiary = Color(0xFFF43F5E),
+    tertiary = Color(0xFFE879F9),
     onTertiary = Color.White,
-    background = Color(0xFF0B0E14),
+    background = Color(0xFF080B14),
     onBackground = Color(0xFFF8FAFC),
-    surface = Color(0xFF131823),
+    surface = Color(0xFF101522),
     onSurface = Color(0xFFF8FAFC),
-    surfaceVariant = Color(0xFF1B2333),
-    onSurfaceVariant = Color(0xFF94A3B8),
-    outline = Color(0xFF2A364F),
-    outlineVariant = Color(0xFF1E293B)
+    surfaceVariant = Color(0xFF171D2E),
+    onSurfaceVariant = Color(0xFFA7B0C7),
+    outline = Color(0xFF29344D),
+    outlineVariant = Color(0xFF202940)
 )
 
 // 2. Cyberpunk Neon
