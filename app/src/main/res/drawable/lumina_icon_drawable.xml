@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
-    android:src="@drawable/lumina_icon_img"
-    android:gravity="fill" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#0A1022"
+        android:pathData="M54,54m-42,0a42,42 0,1 1,84 0a42,42 0,1 1,-84 0"/>
+    <path
+        android:fillColor="#8B7CF8"
+        android:pathData="M54,14A40,40 0,1 1,14 54A40,40 0,0 1,54 14ZM54,22A32,32 0,1 0,86 54A32,32 0,0 0,54 22Z"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#B5A9FF"
+        android:pathData="M31,74L31,38L40,38L40,66L69,66L69,74Z"/>
+    <path
+        android:fillColor="#38DDF2"
+        android:pathData="M54,29L58.5,43L72,48L58.5,53L54,67L49.5,53L36,48L49.5,43Z"/>
+</vector>

@@ -2,12 +2,12 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Lumina Brand Colors - Minimalist, Futuristic, Elegant
-val LuminaPrimary = Color(0xFF6366F1) // Electric Indigo
-val LuminaPrimaryLight = Color(0xFF818CF8)
-val LuminaSecondary = Color(0xFF06B6D4) // Radiant Cyan
-val LuminaTertiary = Color(0xFFF43F5E) // Rose Spark
-val LuminaAmber = Color(0xFFF59E0B) // Context Gold
+// Lumina Brand Colors - Violet Indigo / Electric Cyan
+val LuminaPrimary = Color(0xFF7C5CFC)
+val LuminaPrimaryLight = Color(0xFFA78BFA)
+val LuminaSecondary = Color(0xFF22D3EE)
+val LuminaTertiary = Color(0xFFEC4899)
+val LuminaAmber = Color(0xFFFBBF24)
 
 // Dark Theme Surfaces (Comet / Obsidian Aesthetic)
 val DarkBackground = Color(0xFF0B0E14)

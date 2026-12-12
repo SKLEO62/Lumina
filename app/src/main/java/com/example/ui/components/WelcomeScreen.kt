@@ -50,7 +50,7 @@ fun WelcomeScreen(
     ) {
         // Full screen concept poster image
         Image(
-            painter = painterResource(id = R.drawable.lumina_splash_bg),
+            painter = painterResource(id = R.drawable.lumina_splash_new),
             contentDescription = "Lumina Splash Screen",
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop
