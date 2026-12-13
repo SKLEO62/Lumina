@@ -1,6 +1,12 @@
 {
-  "name": "Lumina",
-  "description": "Minimalist AI-native mobile browser powered by Gemini with contextual search and task automation.",
+  "name": "Lumina Browser",
+  "description": "Android browser built with Kotlin and Jetpack Compose, featuring a Gemini cloud assistant for contextual page analysis and structured task extraction.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "ANDROID_WEBVIEW_BROWSER",
+    "JETPACK_COMPOSE_UI",
+    "FIREBASE_AI_LOGIC_GEMINI_CLOUD",
+    "CONTEXTUAL_PAGE_ANALYSIS",
+    "STRUCTURED_TASK_EXTRACTION"
+  ]
 }

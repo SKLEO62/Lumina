@@ -1,24 +1,36 @@
-# Lumina screenshots
+# Lumina screenshots and visual assets
 
-## Current status
-The repository banner at `docs/assets/lumina-banner.svg` is decorative project artwork, **not an in-app screenshot**. No actual device/emulator screenshots were available during this README refresh, so none are presented as genuine app captures.
+## Visual identity
 
-## Recommended screenshots to add
-Capture the current app on an emulator or device, then save the unaltered captures here:
+The current repository banner is original Neon Glass project artwork stored at `docs/assets/lumina-banner.svg`. It illustrates the browser concept and AI panel; it is **not** a screenshot of the running app.
 
-1. `docs/screenshots/home.png` — start screen / wallpaper.
-2. `docs/screenshots/browser.png` — web page and browser controls.
-3. `docs/screenshots/tabs.png` — tab switcher.
-4. `docs/screenshots/ai-chat.png` — Gemini chat (remove private page content and personal data).
-5. `docs/screenshots/settings.png` — theme and personalization settings.
+## Existing image assets
 
-Use the Android emulator screenshot control or the device's screenshot feature. Avoid including API keys, passwords, private browsing history, personal notifications, or account details.
+The repository contains legacy assets under `public/assets/aistudio/`, including files named as app screenshots and concept images. Their presence does not establish that they match the current `main` build. Verify each capture on a current build and remove private information before moving any into the README gallery.
 
-## Add captures to the README
-Once real captures exist, use Markdown image links, for example:
+## Recommended current screenshots
+
+Capture the app from a real Android device or emulator and save optimized images under `docs/screenshots/`:
+
+1. `home.png` — start screen and search/address field.
+2. `browser.png` — a loaded web page and browser controls.
+3. `tabs.png` — regular/incognito tab switcher.
+4. `ai-chat.png` — Gemini assistant, using a public non-sensitive page.
+5. `reader.png` — reader mode.
+6. `settings.png` — theme and wallpaper settings.
+
+## Capture rules
+
+- Use the current public build.
+- Do not fabricate screenshots or present design mockups as real UI.
+- Hide API keys, passwords, private browsing history, account names, personal notifications and private page contents.
+- Keep the original capture available; crop or compress only copies.
+- Add a date/build identifier to the capture notes.
+
+## Add screenshots to the README
+
+After the captures have been verified, link them with relative Markdown paths, for example:
 
 ```md
-![Lumina start screen](screenshots/home.png)
+![Lumina start screen](docs/screenshots/home.png)
 ```
-
-Keep images optimized and ensure each screenshot matches the current code.
