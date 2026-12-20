@@ -1,39 +1,49 @@
-# Lumina screenshots and visual assets
+# Скриншоты и графические материалы Lumina
 
-![Lumina visual identity — Neon Glass](assets/lumina-banner.svg)
+![Визуальный стиль Lumina — Neon Glass](assets/lumina-banner.svg)
 
+## Визуальный стиль
 
-## Visual identity
+В репозитории собран комплект векторных иллюстраций Neon Glass:
 
-The repository now uses a coordinated Neon Glass SVG set: `lumina-banner.svg` (browser hero), `lumina-ai.svg` (Gemini cloud assistant), `lumina-local-ai.svg` (local inference prototype) and `lumina-feature-map.svg` (browser feature overview). These are illustrative project graphics, **not** screenshots of the running app.
+- `lumina-banner.svg` — главный баннер браузера;
+- `lumina-ai.svg` — облачный помощник Gemini;
+- `lumina-local-ai.svg` — прототип локального вывода;
+- `lumina-feature-map.svg` — обзор разделов браузера.
 
-## Existing image assets
+Это иллюстрации проекта, **а не скриншоты запущенного приложения**.
 
-The repository contains legacy assets under `public/assets/aistudio/`, including files named as app screenshots and concept images. Their presence does not establish that they match the current `main` build. Verify each capture on a current build and remove private information before moving any into the README gallery.
+## Существующие изображения
 
-## Recommended current screenshots
+В каталоге `public/assets/aistudio/` находятся старые материалы: файлы, названия которых указывают на снимки экранов приложения, и концептуальные изображения. Само наличие файла не доказывает, что он соответствует текущей сборке ветки `main`.
 
-Capture the app from a real Android device or emulator and save optimized images under `docs/screenshots/`:
+Перед добавлением изображения в README необходимо проверить его на актуальной сборке и убрать личные данные.
 
-1. `home.png` — start screen and search/address field.
-2. `browser.png` — a loaded web page and browser controls.
-3. `tabs.png` — regular/incognito tab switcher.
-4. `ai-chat.png` — Gemini assistant, using a public non-sensitive page.
-5. `reader.png` — reader mode.
-6. `settings.png` — theme and wallpaper settings.
+## Какие скриншоты стоит добавить
 
-## Capture rules
+Сделайте снимки приложения на реальном Android-устройстве или эмуляторе и сохраните оптимизированные копии в `docs/screenshots/`:
 
-- Use the current public build.
-- Do not fabricate screenshots or present design mockups as real UI.
-- Hide API keys, passwords, private browsing history, account names, personal notifications and private page contents.
-- Keep the original capture available; crop or compress only copies.
-- Add a date/build identifier to the capture notes.
+1. `home.png` — главный экран и адресная строка.
+2. `browser.png` — открытая веб-страница и элементы управления.
+3. `tabs.png` — переключатель обычных вкладок и инкогнито.
+4. `ai-chat.png` — помощник Gemini на открытой общедоступной странице без личных данных.
+5. `reader.png` — режим чтения.
+6. `settings.png` — настройки темы и обоев.
 
-## Add screenshots to the README
+## Правила подготовки снимков
 
-After the captures have been verified, link them with relative Markdown paths, for example:
+- Используйте актуальную публичную сборку.
+- Не выдавайте макеты и концепт-арт за реальные снимки интерфейса.
+- Скрывайте API-ключи, пароли, историю приватного просмотра, имена аккаунтов, личные уведомления и содержимое закрытых страниц.
+- Сохраняйте оригинал, а обрезку и сжатие выполняйте только для копий.
+- Записывайте дату и идентификатор сборки.
+
+## Как добавить скриншоты в README
+
+После проверки снимков добавьте их в README относительными путями. Например:
 
 ```md
-![Lumina start screen](docs/screenshots/home.png)
+![Главный экран Lumina](docs/screenshots/home.png)
 ```
+
+Пока проверенных снимков актуальной сборки нет, концептуальные иллюстрации не должны заменять их.
