@@ -1,6 +1,6 @@
 {
   "name": "Lumina Browser",
-  "description": "Android browser built with Kotlin and Jetpack Compose, featuring a Gemini cloud assistant for contextual page analysis and structured task extraction.",
+  "description": "Android browser built with Kotlin and Jetpack Compose, featuring a Gemini cloud assistant for contextual page analysis. On-device LiteRT-LM and llama.cpp support is documented as a prototype pending integration into the public main branch.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "ANDROID_WEBVIEW_BROWSER",
