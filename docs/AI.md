@@ -1,88 +1,98 @@
-# Lumina Intellect — AI architecture and model status
+# Lumina Intellect — архитектура ИИ и состояние моделей
 
-![Lumina Intellect — contextual AI architecture](assets/lumina-ai.svg)
+![Lumina Intellect — архитектура контекстного ИИ](assets/lumina-ai.svg)
 
+## Текущая реализация в публичной версии
 
-## Current public implementation
-
-The public `main` branch integrates **Firebase AI Logic with Gemini** through:
+Публичная ветка `main` подключает **Firebase AI Logic и Gemini** через следующие файлы:
 
 - `app/src/main/java/com/example/data/ai/LuminaAiService.kt`
 - `app/src/main/java/com/example/ui/components/AiChatScreen.kt`
 - `app/src/main/java/com/example/data/model/BrowserModels.kt`
 - `app/src/main/java/com/example/ui/viewmodel/BrowserViewModel.kt`
 
-The service streams generated responses and requests structured JSON for task extraction. The model identifier is configured in source as `gemini-3.8-flash`; availability and naming must be checked against the Firebase AI configuration used for a build.
+Сервис передаёт ответы потоково и запрашивает структурированный JSON при извлечении задач. В исходном коде указано имя модели `gemini-3.8-flash`. Доступность и корректность этого идентификатора необходимо сверять с конфигурацией Firebase, используемой при сборке.
 
-## Context passed to AI
+## Какие данные страницы используются
 
-For page actions, Lumina reads the active tab's title, URL and extracted page text. The service truncates page text to a maximum of 15,000 characters before building the prompt.
+Для действий с контекстом Lumina получает заголовок активной вкладки, URL и извлечённый текст страницы. Перед формированием запроса текст обрезается до 15 000 символов.
 
-Current actions include summarization, key-fact extraction, simplified explanation, Russian translation, message drafting, comparison, fact-checking prompts, contextual Q&A and structured task extraction.
+В исходном коде предусмотрены действия:
+- краткий пересказ страницы;
+- выделение ключевых фактов;
+- объяснение простыми словами;
+- перевод основного содержания на русский;
+- подготовка черновика сообщения;
+- сравнение предмета страницы с альтернативами;
+- анализ утверждений и запрос на проверку фактов;
+- диалог по содержимому открытой страницы;
+- извлечение задач в структурированный список.
 
-Task extraction asks Gemini for JSON containing task text and category fields. Streaming generation and task extraction use a 60-second timeout in the current service.
+Для извлечения задач Gemini формирует JSON с текстом задачи и категорией. Потоковая генерация и извлечение задач используют тайм-аут 60 секунд.
 
-## Network and privacy
+## Сеть и приватность
 
-This is **cloud inference**, not local inference. Page text and the selected prompt are sent to Firebase AI Logic / Gemini when the corresponding AI action runs. Do not send confidential, personal, financial, medical or authentication-related page content unless the user understands and accepts the data transfer.
+Это **облачная обработка, а не локальный запуск модели**. Когда пользователь запускает действие с контекстом страницы, её текст и выбранная инструкция отправляются в Firebase AI Logic / Gemini.
 
-The reviewed UI/source does not establish a complete explicit consent gate before every page-context transmission. Adding clear disclosure, per-action confirmation and a setting to disable page context is a priority.
+Не передавайте через такие запросы конфиденциальное содержимое, личные, финансовые, медицинские данные или страницы авторизации, если вы не понимаете и не принимаете факт передачи данных внешнему сервису.
 
-## Local AI prototype from the supplied project archive
+В проверенном интерфейсе и исходном коде не подтверждён полноценный запрос согласия перед каждой передачей контекста страницы. Важные задачи дальнейшей разработки: понятное предупреждение, подтверждение передачи для каждого действия и настройка полного отключения контекста страницы.
 
-A separate ZIP snapshot reviewed alongside the public repository contains a local-inference implementation that is **not currently present in public `main`**. The archive includes these source areas:
+## Прототип локального ИИ из ZIP-архива
 
-- `data/local/LocalAiEngine.kt`: LiteRT-LM engine wrapper, with GPU-first initialization and CPU fallback logic.
-- `data/local/GgufEngine.kt`: llama.cpp wrapper for GGUF models through a native `ai-chat` library.
-- `data/local/LocalModelRepository.kt`: model download, import, storage, cancellation and integrity-checking code.
-- `data/local/LocalModelCatalog.kt`: model catalogue entries, including Qwen variants.
-- `data/local/ModelFileFormat.kt`: file-header detection for LiteRT-LM and GGUF.
-- `ui/components/LocalAiSheet.kt`: local-model management interface.
+В отдельном ZIP-снимке проекта найдена реализация локального вывода, которой **пока нет в публичной ветке `main`**. В архиве обнаружены следующие области исходного кода:
 
-This establishes that the archive contains implementation code, not that the implementation is integrated into the current public branch or successfully builds. The archive's README and feature guide describe intended behavior, but they are not independent test evidence.
+- `data/local/LocalAiEngine.kt`: оболочка LiteRT-LM с попыткой запуска на GPU и резервным переходом на CPU.
+- `data/local/GgufEngine.kt`: оболочка llama.cpp для GGUF-моделей через нативную библиотеку `ai-chat`.
+- `data/local/LocalModelRepository.kt`: загрузка, импорт, хранение моделей, отмена операций и проверки целостности.
+- `data/local/LocalModelCatalog.kt`: каталог моделей, включая варианты Qwen.
+- `data/local/ModelFileFormat.kt`: определение формата по заголовку файла для LiteRT-LM и GGUF.
+- `ui/components/LocalAiSheet.kt`: интерфейс управления локальными моделями.
 
-### Prototype design described by the archive
+Наличие этих файлов подтверждает, что в архиве есть код прототипа. Оно не подтверждает интеграцию с текущей публичной веткой, успешную сборку или работу на устройстве. Описания в архивном README — это сведения о предполагаемом поведении, а не результаты независимых испытаний.
 
-- LiteRT-LM runtime for `.litertlm` models.
-- llama.cpp runtime for `.gguf` models.
-- Model import and download into app-private storage.
-- File-format detection by model header rather than extension alone.
-- A model catalogue containing small Qwen models.
-- SHA-256 values are present for some catalogue entries; some GGUF entries have no pinned checksum in the archive.
-- Local/cloud selection and incognito-local behavior are described in the archive documentation.
+### Что предусмотрено в прототипе
 
-### What must happen before this can be called a shipped feature
+- Среда LiteRT-LM для моделей `.litertlm`.
+- Среда llama.cpp для моделей `.gguf`.
+- Импорт и загрузка моделей во внутреннее хранилище приложения.
+- Определение формата по заголовку файла, а не только по расширению.
+- Каталог небольших моделей Qwen.
+- SHA-256 для части записей каталога; у некоторых GGUF-записей в архиве контрольные суммы не указаны.
+- Выбор локального или облачного источника и локальный режим инкогнито описаны в документации архива.
 
-1. Port the relevant files and dependencies into the current public branch without replacing the existing Gemini path.
-2. Resolve package, API and Gradle dependency differences.
-3. Verify that native libraries are packaged for the intended Android ABIs.
-4. Verify model download URLs, exact file sizes, checksums and upstream licenses.
-5. Build from a clean checkout and run on representative devices.
-6. Verify memory use, cancellation, model unload and recovery after process death.
-7. Prove airplane-mode inference and ensure there is no silent cloud fallback.
-8. Ensure incognito requests cannot reach a cloud provider.
-9. Add tests for malformed files, interrupted downloads and low-storage/low-memory conditions.
+### Что нужно сделать до публикации локального ИИ как готовой функции
 
-See [Local AI status](LOCAL_AI_STATUS.md) for the archive/public-branch comparison.
+1. Перенести необходимые файлы и зависимости в публичную ветку, не удаляя существующую интеграцию Gemini.
+2. Согласовать пакеты, интерфейсы ViewModel и версии API/Gradle.
+3. Проверить упаковку нативных библиотек для целевых Android ABI.
+4. Проверить URL загрузки моделей, точные размеры файлов, контрольные суммы и лицензии.
+5. Выполнить чистую сборку и запустить приложение на нескольких подходящих устройствах.
+6. Проверить расход памяти, отмену операций, выгрузку модели и восстановление после завершения процесса.
+7. Подтвердить работу в авиарежиме без скрытого переключения на облако.
+8. Гарантировать, что запросы из режима инкогнито не отправляются облачному провайдеру.
+9. Добавить тесты повреждённых файлов, прерванных загрузок и нехватки памяти или места.
 
-## Future provider architecture
+См. [статус локального ИИ](LOCAL_AI_STATUS.md).
 
-The intended direction is a user-visible provider choice:
+## Направление развития архитектуры провайдеров
 
-- **Gemini cloud:** current public implementation.
-- **Local model:** planned integration based on the prototype in the supplied archive.
-- **Other compatible cloud providers:** possible future work, not currently claimed as implemented in public `main`.
+Предполагается явный выбор источника ответа:
 
-Provider selection must be explicit. The UI should always show whether a response is generated locally or sent to a cloud provider, and what page data will be transmitted.
+- **Gemini Cloud:** текущая реализация публичной ветки.
+- **Локальная модель:** планируемый перенос прототипа из архива.
+- **Другие совместимые облачные провайдеры:** возможное дальнейшее развитие, но они пока не заявлены как реализованные в публичной ветке.
 
-## Testing checklist
+Пользователь должен видеть, где обрабатывается запрос: на устройстве или в облаке, а также какие данные страницы будут переданы.
 
-- [ ] Verify configured Gemini model availability.
-- [ ] Verify streaming, cancellation, timeout and error handling.
-- [ ] Verify task JSON parsing for empty and malformed responses.
-- [ ] Add tests for page text limits and prompt construction.
-- [ ] Add explicit page-context consent and a no-context mode.
-- [ ] Ensure secrets are not stored in source control or logs.
-- [ ] Add a provider indicator to every AI conversation.
-- [ ] Port and integrate the local AI prototype.
-- [ ] Verify local inference with network disabled and no cloud fallback.
+## Список проверок
+
+- [ ] Проверить доступность настроенной модели Gemini.
+- [ ] Проверить потоковую выдачу, отмену, тайм-ауты и обработку ошибок.
+- [ ] Проверить разбор пустых и некорректных JSON-ответов при извлечении задач.
+- [ ] Добавить тесты ограничения текста страницы и формирования запросов.
+- [ ] Добавить явное согласие на передачу контекста и режим чата без контекста страницы.
+- [ ] Убедиться, что секреты не попадают в репозиторий и журналы.
+- [ ] Показывать источник ответа в каждом диалоге с ИИ.
+- [ ] Перенести и интегрировать прототип локального ИИ.
+- [ ] Проверить автономный вывод без сети и без перехода на облако.
