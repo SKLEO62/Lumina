@@ -1,96 +1,95 @@
-# Lumina — Product Roadmap
+# Lumina — план развития проекта
 
-![Lumina — product and AI roadmap](assets/lumina-feature-map.svg)
+![Lumina — карта продукта и ИИ](assets/lumina-feature-map.svg)
 
+План составлен по исходному коду публичной ветки `main` и отдельному ZIP-снимку проекта. В нём разделены текущая публичная реализация, прототип из архива и будущие задачи. Наличие пункта в плане не означает, что функция уже выпущена.
 
-This is a planning document based on the public `main` source tree and a separate ZIP snapshot supplied for review. It separates current public implementation, prototype code in the archive and proposed work. A roadmap item is not a shipped feature.
+## Текущее состояние публичной версии
 
-## Current public baseline
+В публичной ветке обнаружены:
+- интерфейс на Kotlin, Jetpack Compose и Material 3;
+- браузерная область Android WebView и элементы навигации;
+- вкладки, состояние инкогнито, пространства вкладок и недавно закрытые вкладки;
+- интерфейсы закладок, истории, загрузок, режима чтения, озвучивания, QR-инструментов и заметок;
+- настройка тем и обоев;
+- контекстный помощник Firebase AI Logic / Gemini и извлечение задач.
 
-The current public branch contains:
-- Kotlin + Jetpack Compose + Material 3 UI.
-- Android WebView browser surface and navigation controls.
-- Tabs, incognito tab state, tab spaces and recently closed tab state.
-- Bookmarks, history, downloads, reader mode, text-to-speech, QR tools and notes UI.
-- Theme and wallpaper customization.
-- Firebase AI Logic / Gemini contextual assistant and structured task extraction.
+Важные ограничения:
+- Исходники локального GGUF/LiteRT вывода присутствуют в предоставленном ZIP, но не обнаружены в проверенной публичной ветке.
+- Настройка блокировки рекламы существует, но реальная фильтрация запросов не подтверждена.
+- Интерфейс менеджера паролей существует, но ViewModel содержит демонстрационные записи и хранит состояние в памяти. Для настоящих паролей он не готов.
+- Глобально разрешён незашифрованный трафик и включён режим совместимости со смешанным содержимым.
+- Надёжное сохранение ряда коллекций браузера не подтверждено.
 
-Important caveats:
-- Local GGUF/LiteRT inference files are present in the supplied ZIP snapshot, but not in the reviewed public branch.
-- The ad-block preference exists, but real request filtering is not verified.
-- Password-manager UI exists, but the current ViewModel includes demo entries and in-memory state. It is not ready for real credentials.
-- Global cleartext traffic and mixed-content compatibility are currently enabled.
-- Durable persistence for several browser collections is not established.
+## P0 — безопасность и доверие
 
-## P0 — Security and trust
+1. Удалить демонстрационные пароли и любые похожие на учётные данные примеры.
+2. Реализовать проверенный менеджер паролей на базе Android Keystore либо отключить сохранение паролей до готовности.
+3. Запретить незашифрованный трафик по умолчанию и пересмотреть настройки WebView.
+4. Добавить явное согласие перед отправкой содержимого страницы в Gemini.
+5. Показывать индикатор облачного ИИ и предоставить режим без контекста страницы.
+6. Проверить изоляцию cookies и сессий инкогнито, а также удаление данных.
+7. Проверить резервное копирование и сроки хранения чувствительных данных.
 
-1. Remove seeded demo passwords and any credential-like sample values.
-2. Either implement a reviewed Android Keystore-backed password vault or disable password saving until ready.
-3. Set cleartext traffic off by default and review WebView mixed-content behavior.
-4. Add explicit consent before sending page content to Gemini.
-5. Provide a visible Cloud AI indicator and a no-page-context mode.
-6. Test incognito cookie/session isolation and data deletion.
-7. Review backup rules and sensitive-data retention.
+**Критерии готовности:** нет демонстрационных учётных данных; нет глобального незашифрованного трафика; содержимое страниц не передаётся незаметно; тесты инкогнито проходят; чувствительные данные защищены или не сохраняются.
 
-**Acceptance:** no seeded credentials; no global cleartext; no silent page-context transfer; incognito tests pass; sensitive state is protected or not stored.
+## P1 — надёжная основа браузера
 
-## P1 — Reliable browser foundation
+1. Добавить надёжное хранение закладок, истории, заметок и настроек.
+2. Определить поведение открытых вкладок после завершения процесса и перезапуска приложения.
+3. Добавить тесты прогресса загрузки, ошибок, повторных попыток и удаления файлов.
+4. Реализовать перехват запросов и поддержку актуальных фильтров, если блокировка рекламы остаётся обещанной функцией.
+5. Добавить регрессионные тесты навигации, вкладок, поиска, очистки данных и жизненного цикла WebView.
+6. Проверить доступность интерфейса, размеры сенсорных областей, системные отступы и маленькие экраны.
 
-1. Add durable storage for bookmarks, history, notes and browser preferences.
-2. Define what happens to open tabs after process death and app restart.
-3. Add download progress, failure, retry and deletion tests.
-4. Implement request interception and a maintained filter source if ad blocking remains a product promise.
-5. Add regression tests for navigation, tabs, search, clear-data and WebView lifecycle.
-6. Verify accessibility, touch targets, system insets and smaller-screen layouts.
+## P2 — работа с ИИ
 
-## P2 — AI experience
+1. Добавить явное обозначение источника обработки: облако или устройство.
+2. Добавить согласие на передачу контекста страницы, видимость данных в каждом запросе и чат без контекста.
+3. Улучшить отмену, повторные попытки, тайм-ауты и обработку ошибок.
+4. Проверить извлечение задач в JSON и обработку некорректных ответов модели.
+5. Добавить пересказы с указанием источников и чётко обозначить ограничения проверки фактов.
+6. Создавать общий интерфейс провайдеров только после появления более одного реально работающего провайдера.
 
-1. Add explicit provider status: cloud vs local.
-2. Add page-context consent, per-request visibility and a no-context chat mode.
-3. Add robust cancellation, retry, timeout and error states.
-4. Test JSON task extraction and malformed model responses.
-5. Add source-aware summaries and clear limits around fact-checking.
-6. Add provider abstraction only when more than one real provider is implemented.
+## P3 — перенос прототипа локального ИИ
 
-## P3 — Port the local AI prototype
+В предоставленном ZIP есть подсистема локального ИИ, отсутствующая в публичной ветке `main`. В неё входят оболочки LiteRT-LM и llama.cpp, каталог и загрузка/импорт моделей, определение формата и интерфейс локальных моделей.
 
-The supplied ZIP contains a local AI subsystem that is not in public `main`. It includes LiteRT-LM and llama.cpp engine wrappers, model catalogue/download/import code, format detection and a local-model UI.
+Последовательность переноса:
+1. Сравнить имена пакетов, контракты ViewModel и состояние интерфейса с текущей публичной веткой.
+2. Перенести репозиторий моделей и определение формата, затем согласовать зависимости.
+3. Подключить LiteRT-LM и проверить инициализацию GPU и резервный переход на CPU.
+4. Подключать llama.cpp только после проверки нативной библиотеки, упаковки ABI и лицензирования.
+5. Проверить URL моделей, размеры, SHA-256 и лицензии. В архиве контрольные суммы указаны не для всех записей.
+6. Добавить хранение моделей, проверку свободного места, отмену, проверку импорта и безопасное удаление.
+7. Добавить явный выбор локального/облачного режима, не удаляя Gemini.
+8. Гарантировать, что инкогнито работает только локально и никогда не переключается на облако незаметно.
+9. Проверить автономный вывод, нехватку памяти, отмену, выгрузку и повторный запуск на реальных устройствах.
 
-Porting sequence:
-1. Compare package names, ViewModel contracts and UI state with current public main.
-2. Bring in the model repository and format detection, then resolve dependencies.
-3. Integrate LiteRT-LM and verify GPU initialization plus CPU fallback.
-4. Integrate llama.cpp only after verifying the native library, ABI packaging and licensing.
-5. Verify model URLs, sizes, SHA-256 values and upstream licenses. The archive has pinned hashes for some entries but not all.
-6. Add model storage, free-space checks, cancellation, import validation and safe deletion.
-7. Add explicit Local/Cloud provider selection without removing Gemini.
-8. Ensure incognito is local-only and never falls back to cloud.
-9. Test offline inference, low-memory behavior, cancellation, unload and restart on real devices.
+**Критерии готовности:** чистая сборка; тесты целостности моделей; успешный запуск на поддерживаемых устройствах; работа в авиарежиме; отсутствие облачных запросов из локального режима и инкогнито; корректные сведения о лицензиях моделей.
 
-**Acceptance:** clean build; model integrity tests; successful inference on supported devices; airplane-mode operation; no cloud requests from local/incognito mode; accurate model-license notices.
+До прохождения этих проверок локальный ИИ остаётся прототипом из архива, а не выпущенной функцией.
 
-Until these checks pass, local AI remains a prototype from the archive, not a shipped public feature.
+## P4 — представление проекта
 
-## P4 — Product presentation
+1. Добавить проверенные скриншоты актуальной сборки.
+2. Синхронизировать таблицу возможностей README с исходным кодом.
+3. Опубликовать воспроизводимую инструкцию сборки отладочной и релизной версий.
+4. Добавить список проверок перед релизом и журнал изменений с версиями.
+5. Менять Application ID и namespace только в рамках осознанной процедуры миграции.
 
-1. Add verified current screenshots.
-2. Keep the README feature matrix synchronized with the source.
-3. Publish reproducible debug/release build instructions.
-4. Add a release checklist and versioned changelog.
-5. Stabilize the application ID and namespace only with a deliberate migration plan.
+## Контрольный список перед релизом
 
-## Release acceptance checklist
-
-- [ ] Debug build succeeds from a clean checkout.
-- [ ] Unit tests pass.
-- [ ] App installs and launches on supported Android versions.
-- [ ] Navigation and tab workflows pass regression tests.
-- [ ] Bookmarks/history/notes persistence behaves as documented.
-- [ ] Incognito data is isolated and cleared as promised.
-- [ ] Password feature is secure or disabled.
-- [ ] Ad-block claims match verified behavior.
-- [ ] Gemini transfer is disclosed and consent-controlled.
-- [ ] No secrets or demo credentials remain.
-- [ ] Local AI is either clearly labeled prototype or passes the P3 acceptance criteria.
-- [ ] Current screenshots match the tested build.
-- [ ] Release artifact is signed and installation-tested.
+- [ ] Отладочная сборка успешно создаётся из чистого клона.
+- [ ] Модульные тесты проходят.
+- [ ] Приложение устанавливается и запускается на поддерживаемых версиях Android.
+- [ ] Навигация и работа вкладок проходят регрессионные проверки.
+- [ ] Сохранение закладок, истории и заметок соответствует описанию.
+- [ ] Данные инкогнито изолируются и удаляются согласно обещаниям.
+- [ ] Менеджер паролей защищён или отключён.
+- [ ] Заявления о блокировке рекламы соответствуют проверенной реализации.
+- [ ] Передача данных Gemini раскрыта пользователю и контролируется согласием.
+- [ ] В проекте нет секретов и демонстрационных учётных данных.
+- [ ] Локальный ИИ обозначен как прототип либо прошёл критерии P3.
+- [ ] Скриншоты соответствуют проверенной сборке.
+- [ ] Релизный файл подписан, установка и запуск проверены.
