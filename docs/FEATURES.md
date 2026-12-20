@@ -1,6 +1,6 @@
 # Lumina Browser — feature status
 
-This page is based on the source currently present on the public `main` branch. It distinguishes visible UI and code paths from behavior that has not been verified end to end.
+This page is based on the source currently present on the public `main` branch, with a separate note about the local-AI prototype found in the supplied ZIP archive. It distinguishes visible UI and code paths from behavior that has not been verified end to end.
 
 ## Browser and navigation
 
@@ -24,9 +24,9 @@ This page is based on the source currently present on the public `main` branch. 
 
 ## Lumina Intellect — Gemini cloud AI
 
-The current AI service uses Firebase AI Logic and the Gemini model configured in `LuminaAiService.kt`.
+The current public AI service uses Firebase AI Logic and Gemini.
 
-Available AI action types in the source:
+Available action types in the source:
 - Summarize page content.
 - Find key facts.
 - Explain content in simpler language.
@@ -39,7 +39,21 @@ Available AI action types in the source:
 
 Page text is limited to 15,000 characters before it is added to the Gemini prompt. Task extraction requests structured JSON and displays extracted items in the task UI.
 
-This is cloud inference. Local/offline model execution is not present in the public source tree reviewed for this update.
+**This is cloud inference.** Local/offline model execution is not present in the reviewed public source tree.
+
+## Local AI — prototype in supplied ZIP, not integrated in public main
+
+The supplied ZIP contains source files for a local model subsystem:
+
+- LiteRT-LM engine wrapper for `.litertlm` files.
+- llama.cpp engine wrapper for `.gguf` files.
+- Model catalogue with Qwen model entries.
+- Model download/import repository and file-header detection.
+- Local AI model-management UI.
+
+The archive documents GPU/CPU selection, model integrity checks and local/cloud selection. Those are archive-level implementation claims, not a verified build or runtime result. The corresponding source files were not found in the public `main` branch during this review.
+
+Status: **prototype available in archive; porting and verification required**. Details: [Local AI status](LOCAL_AI_STATUS.md).
 
 ## Reading and utilities
 
@@ -61,6 +75,7 @@ This is cloud inference. Local/offline model execution is not present in the pub
 | Incognito | Incognito tab state, reduced WebView storage/cache settings, history exclusion | Complete cookie, service-worker and session isolation |
 | Gemini AI | Firebase AI Logic integration and page-context prompts | Explicit per-action consent flow and complete privacy controls |
 | Downloads | WebView download callback and UI panel | End-to-end download reliability across devices |
+| Local AI | Engine/catalogue/download code exists in supplied archive | Presence in public main, clean build, device inference, offline behavior and no-cloud fallback |
 
 ## Theme and visual system
 
@@ -70,13 +85,4 @@ This is cloud inference. Local/offline model execution is not present in the pub
 - Rounded Material 3 controls.
 - Responsive Compose layouts.
 
-## Not currently listed as shipped
-
-The following should not be presented as working features until code is merged and tested:
-- Offline/local GGUF or LiteRT model inference.
-- A production-grade encrypted password vault.
-- A verified ad/tracker request-filtering engine.
-- Fully isolated incognito cookie storage.
-- A verified Play Store/release build.
-
-Feature presence in source does not guarantee production readiness. See [Privacy & Security](PRIVACY_SECURITY.md) and the [roadmap](PRODUCT_ROADMAP_RU_EN.md).
+Feature presence in source does not guarantee production readiness. See [Privacy & Security](PRIVACY_SECURITY.md), [AI architecture](AI.md) and the [roadmap](PRODUCT_ROADMAP_RU_EN.md).
