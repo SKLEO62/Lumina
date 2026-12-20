@@ -1,5 +1,8 @@
 # Lumina screenshots and visual assets
 
+![Lumina visual identity — Neon Glass](assets/lumina-banner.svg)
+
+
 ## Visual identity
 
 The current repository banner is original Neon Glass project artwork stored at `docs/assets/lumina-banner.svg`. It illustrates the browser concept and AI panel; it is **not** a screenshot of the running app.
