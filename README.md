@@ -17,13 +17,7 @@
   <a href="docs/SCREENSHOTS.md">Изображения проекта</a>
 </p>
 
-<p align="center">
-  <img alt="Платформа" src="https://img.shields.io/badge/платформа-Android-3DDC84?logo=android&logoColor=white" />
-  <img alt="Язык" src="https://img.shields.io/badge/язык-Kotlin-7F52FF?logo=kotlin&logoColor=white" />
-  <img alt="Интерфейс" src="https://img.shields.io/badge/интерфейс-Jetpack%20Compose-4285F4" />
-  <img alt="ИИ" src="https://img.shields.io/badge/ИИ-Gemini%20Cloud-8B5CF6" />
-  <img alt="Статус" src="https://img.shields.io/badge/статус-разработка-00B8D9" />
-</p>
+<p align="center">Платформа: Android · Язык: Kotlin · Интерфейс: Jetpack Compose · Облачный ИИ: Gemini</p>
 
 ---
 
