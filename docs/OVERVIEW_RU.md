@@ -1,5 +1,8 @@
 # Lumina Browser — описание проекта
 
+![Lumina Browser — Neon Glass](assets/lumina-banner.svg)
+
+
 **Lumina** — Android-браузер на Kotlin, Jetpack Compose и Android WebView. Визуальная концепция — **Neon Glass**: тёмный космический интерфейс, стеклянные панели, бирюзовые и фиолетовые акценты.
 
 ## Что есть в публичной ветке main
