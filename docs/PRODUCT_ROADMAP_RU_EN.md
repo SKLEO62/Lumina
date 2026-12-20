@@ -1,8 +1,8 @@
 # Lumina — Product Roadmap
 
-This is a planning document based on the public `main` source tree. It separates existing code from proposed work. A roadmap item is not a shipped feature.
+This is a planning document based on the public `main` source tree and a separate ZIP snapshot supplied for review. It separates current public implementation, prototype code in the archive and proposed work. A roadmap item is not a shipped feature.
 
-## Current baseline
+## Current public baseline
 
 The current public branch contains:
 - Kotlin + Jetpack Compose + Material 3 UI.
@@ -13,7 +13,7 @@ The current public branch contains:
 - Firebase AI Logic / Gemini contextual assistant and structured task extraction.
 
 Important caveats:
-- Local GGUF/LiteRT inference is not present in the reviewed public branch.
+- Local GGUF/LiteRT inference files are present in the supplied ZIP snapshot, but not in the reviewed public branch.
 - The ad-block preference exists, but real request filtering is not verified.
 - Password-manager UI exists, but the current ViewModel includes demo entries and in-memory state. It is not ready for real credentials.
 - Global cleartext traffic and mixed-content compatibility are currently enabled.
@@ -49,18 +49,24 @@ Important caveats:
 5. Add source-aware summaries and clear limits around fact-checking.
 6. Add provider abstraction only when more than one real provider is implemented.
 
-## P3 — Local AI (planned, not shipped in public main)
+## P3 — Port the local AI prototype
 
-Evaluate local model support as a separate offline capability:
-- Android-compatible runtime and ABI coverage.
-- GGUF/LiteRT model support with verified exact model licenses.
-- Model catalogue with size, language, context length, quantization and device requirements.
-- Pinned SHA-256 checksums for every downloadable model.
-- Memory/storage checks and graceful low-memory behavior.
-- Strict no-cloud fallback in incognito and offline mode.
-- Device benchmarks on representative Android hardware.
+The supplied ZIP contains a local AI subsystem that is not in public `main`. It includes LiteRT-LM and llama.cpp engine wrappers, model catalogue/download/import code, format detection and a local-model UI.
 
-Do not advertise local inference until the runtime and model management code are merged and tested.
+Porting sequence:
+1. Compare package names, ViewModel contracts and UI state with current public main.
+2. Bring in the model repository and format detection, then resolve dependencies.
+3. Integrate LiteRT-LM and verify GPU initialization plus CPU fallback.
+4. Integrate llama.cpp only after verifying the native library, ABI packaging and licensing.
+5. Verify model URLs, sizes, SHA-256 values and upstream licenses. The archive has pinned hashes for some entries but not all.
+6. Add model storage, free-space checks, cancellation, import validation and safe deletion.
+7. Add explicit Local/Cloud provider selection without removing Gemini.
+8. Ensure incognito is local-only and never falls back to cloud.
+9. Test offline inference, low-memory behavior, cancellation, unload and restart on real devices.
+
+**Acceptance:** clean build; model integrity tests; successful inference on supported devices; airplane-mode operation; no cloud requests from local/incognito mode; accurate model-license notices.
+
+Until these checks pass, local AI remains a prototype from the archive, not a shipped public feature.
 
 ## P4 — Product presentation
 
@@ -82,5 +88,6 @@ Do not advertise local inference until the runtime and model management code are
 - [ ] Ad-block claims match verified behavior.
 - [ ] Gemini transfer is disclosed and consent-controlled.
 - [ ] No secrets or demo credentials remain.
+- [ ] Local AI is either clearly labeled prototype or passes the P3 acceptance criteria.
 - [ ] Current screenshots match the tested build.
 - [ ] Release artifact is signed and installation-tested.
