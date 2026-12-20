@@ -1,5 +1,8 @@
 # Lumina — Product Roadmap
 
+![Lumina — product and AI roadmap](assets/lumina-feature-map.svg)
+
+
 This is a planning document based on the public `main` source tree and a separate ZIP snapshot supplied for review. It separates current public implementation, prototype code in the archive and proposed work. A roadmap item is not a shipped feature.
 
 ## Current public baseline
