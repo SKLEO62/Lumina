@@ -1,68 +1,68 @@
-# Privacy and security review
+# Проверка приватности и безопасности
 
-This document records issues visible in the public source reviewed for this documentation update. It is not a penetration test or a certification.
+Документ описывает проблемы, обнаруженные при просмотре публичного исходного кода для обновления документации. Это не тест на проникновение и не сертификат безопасности.
 
-## Current findings
+## Что обнаружено
 
-### 1. Gemini receives page context
+### 1. Gemini получает контекст страницы
 
-The AI service builds prompts from the active page title, URL and extracted text. Page text is limited to 15,000 characters and is sent to Firebase AI Logic / Gemini when a page action is run.
+ИИ-сервис формирует запрос из заголовка активной страницы, её URL и извлечённого текста. Текст ограничен 15 000 символов и отправляется в Firebase AI Logic / Gemini при запуске действия с контекстом страницы.
 
-**Required before release**
-- Explain the transfer before the first page-context request.
-- Ask for consent before sending page content.
-- Provide a no-page-context mode.
-- Show the active provider and whether the request is cloud-based.
-- Avoid logging page content, prompts, tokens or sensitive data.
+**Что необходимо сделать до релиза**
+- Объяснять передачу данных до первого запроса с контекстом страницы.
+- Запрашивать согласие перед отправкой содержимого страницы.
+- Добавить режим работы без контекста страницы.
+- Показывать активного провайдера и указывать, что запрос обрабатывается в облаке.
+- Не записывать содержимое страниц, запросы, токены и чувствительные данные в журналы.
 
-### 2. Password manager is not ready for real credentials
+### 2. Менеджер паролей не готов к настоящим учётным данным
 
-The current password manager has UI and ViewModel actions, but the reviewed implementation stores entries in in-memory UI state. The initial ViewModel state also contains sample/demo password entries.
+В текущем менеджере паролей есть интерфейс и действия ViewModel, но проверенная реализация хранит записи в состоянии интерфейса в памяти. Начальное состояние ViewModel также содержит демонстрационные записи паролей.
 
-**Do not store real passwords in the current build.**
+**Не сохраняйте настоящие пароли в текущей сборке.**
 
-Before release, remove all seeded demo credentials and implement a security-reviewed storage design, for example Android Keystore-backed encryption with authenticated encryption, explicit unlock/lock behavior, backup exclusions and tests. Do not describe the current screen as an encrypted vault.
+До релиза необходимо удалить демонстрационные учётные данные и реализовать проверенную архитектуру хранения. Например, можно использовать шифрование с ключом из Android Keystore, аутентифицированное шифрование, явную блокировку и разблокировку, исключение секретов из резервных копий и соответствующие тесты. Текущий экран нельзя называть зашифрованным сейфом.
 
-### 3. Ad-block setting is not proof of ad blocking
+### 3. Переключатель блокировки рекламы не доказывает, что реклама блокируется
 
-The current source persists an `isAdBlockEnabled` preference. The reviewed public source tree does not contain a verified request-interception/filtering implementation.
+В исходном коде сохраняется настройка `isAdBlockEnabled`. В проверенной публичной ветке не обнаружена подтверждённая реализация перехвата запросов и фильтрации.
 
-Either implement and test actual request filtering or clearly label the setting as unavailable/in development.
+Нужно либо реализовать и проверить настоящую фильтрацию запросов, либо явно обозначить настройку как находящуюся в разработке.
 
-### 4. Cleartext traffic and mixed content
+### 4. Незашифрованный трафик и смешанное содержимое
 
-The current Android manifest sets `android:usesCleartextTraffic="true"`. The WebView config uses `MIXED_CONTENT_COMPATIBILITY_MODE`.
+В текущем Android-манифесте установлено `android:usesCleartextTraffic="true"`. Конфигурация WebView использует `MIXED_CONTENT_COMPATIBILITY_MODE`.
 
-These settings weaken the default transport-security posture. Review all network use and migrate to HTTPS-only behavior where possible. If a narrowly scoped exception is genuinely required, document and constrain it rather than enabling cleartext globally.
+Такие настройки ослабляют защиту сетевого соединения по умолчанию. Следует проверить все сетевые обращения и по возможности перейти на HTTPS. Если действительно требуется узкое исключение, его нужно ограничить и документировать, а не разрешать незашифрованный трафик глобально.
 
-### 5. Incognito isolation needs stronger verification
+### 5. Изоляция режима инкогнито требует дополнительной проверки
 
-The current implementation:
-- Avoids adding incognito navigations to the regular history list.
-- Disables WebView DOM storage and database storage for incognito tabs.
-- Uses `LOAD_NO_CACHE` for incognito tabs.
-- Clears cache and history when an incognito WebView is disposed.
+Текущая реализация:
+- не добавляет переходы инкогнито в обычную историю;
+- отключает DOM storage и database storage WebView для вкладок инкогнито;
+- использует `LOAD_NO_CACHE` для вкладок инкогнито;
+- очищает кэш и историю при уничтожении WebView инкогнито.
 
-This is useful privacy behavior, but it does not by itself prove full isolation of cookies, service workers, downloads, process memory or all WebView state. Add tests and use a dedicated isolation strategy before promising complete private-session isolation.
+Это полезные меры, но сами по себе они не доказывают полной изоляции cookies, service workers, загрузок, памяти процесса и всех данных WebView. Нужны дополнительные тесты и отдельная стратегия изоляции, прежде чем обещать полную приватность сессии.
 
-### 6. Persistence is inconsistent
+### 6. Хранение данных реализовано непоследовательно
 
-Theme, search engine and the ad-block preference use SharedPreferences. Several browser collections, including passwords, are held in ViewModel state in the reviewed implementation. Their survival after process death is not established.
+Тема, поисковая система и настройка блокировки рекламы используют SharedPreferences. Несколько коллекций браузера, включая пароли, в проверенной реализации хранятся в состоянии ViewModel. Их сохранение после завершения процесса не подтверждено.
 
-Document exactly what is stored, where it is stored, how long it remains, and how the user can delete it.
+Необходимо точно описать, какие данные сохраняются, где они находятся, как долго хранятся и как пользователь может их удалить.
 
-## Release blockers
+## Задачи, блокирующие безопасный релиз
 
-- [ ] Remove all seeded demo credentials and sample secrets from source.
-- [ ] Implement a secure vault or remove password storage until it is ready.
-- [ ] Disable global cleartext traffic and review mixed-content handling.
-- [ ] Add explicit Gemini page-context consent.
-- [ ] Implement and test actual ad blocking or remove the claim.
-- [ ] Verify cookie and incognito isolation.
-- [ ] Add durable storage tests and clear-data regression tests.
-- [ ] Review backup rules for private browsing and credentials.
-- [ ] Run static analysis, dependency checks and device-level regression tests.
+- [ ] Удалить демонстрационные пароли и примеры секретов из исходного кода.
+- [ ] Реализовать безопасный менеджер паролей или отключить сохранение до его готовности.
+- [ ] Запретить глобальный незашифрованный трафик и проверить смешанное содержимое.
+- [ ] Добавить явное согласие на передачу контекста страницы в Gemini.
+- [ ] Реализовать и проверить блокировку рекламы либо убрать такое обещание.
+- [ ] Проверить изоляцию cookies и режима инкогнито.
+- [ ] Добавить тесты надёжного хранения и очистки данных.
+- [ ] Проверить правила резервного копирования для приватных данных и паролей.
+- [ ] Выполнить статический анализ, проверку зависимостей и регрессионные испытания на устройствах.
 
-## Reporting a vulnerability
+## Как сообщить об уязвимости
 
-Please do not publish working exploits, tokens, passwords or private user data in an issue. Use a private reporting channel if one is configured for this repository. Until then, report only a high-level description and request a private contact route.
+Не публикуйте рабочие эксплойты, токены, пароли и личные данные в открытой задаче. Если в репозитории настроен закрытый канал для сообщений об уязвимостях, воспользуйтесь им. В противном случае опишите проблему в общих чертах и запросите безопасный способ связи.
