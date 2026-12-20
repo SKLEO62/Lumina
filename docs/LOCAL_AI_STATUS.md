@@ -1,5 +1,8 @@
 # Local AI — status of the archive prototype
 
+![Lumina Local AI — prototype runtimes](assets/lumina-local-ai.svg)
+
+
 ## Summary
 
 The supplied `Lumina-github.zip` contains source code for a local model subsystem. The reviewed public GitHub `main` branch did not contain these same local-AI source paths at the time of this documentation update.
