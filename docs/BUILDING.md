@@ -1,71 +1,71 @@
-# Building Lumina Browser
+# Сборка Lumina Browser
 
-## Requirements
+## Что потребуется
 
-- Android Studio with Kotlin and Android Gradle Plugin support.
-- JDK compatible with the Gradle wrapper and Android Gradle Plugin configured in the repository.
-- Android SDK platform/build tools matching the project configuration.
-- Android emulator or Android device for runtime checks.
-- Firebase project/configuration required by the Gemini integration.
+- Android Studio с поддержкой Kotlin и Android Gradle Plugin.
+- JDK, совместимый с Gradle Wrapper и Android Gradle Plugin проекта.
+- Android SDK Platform и Build Tools подходящих версий.
+- Эмулятор Android или физическое устройство для проверки работы.
+- Проект и конфигурация Firebase, необходимые для интеграции Gemini.
 
-## Android configuration
+## Конфигурация Android
 
-Values from `app/build.gradle.kts`:
+Параметры из `app/build.gradle.kts`:
 
 - `namespace = "com.example"`
 - `applicationId = "com.aistudio.luminabrowser.vxrqt"`
 - `minSdk = 24`
-- `compileSdk = 36` (minor API level 1)
+- `compileSdk = 36` (уровень API 36.1)
 - `targetSdk = 36`
 - `versionCode = 1`
 - `versionName = "1.0"`
-- Java source/target compatibility: 11
+- Совместимость исходников Java: 11
 
-These values describe the current Gradle configuration, not a verified release artifact.
+Эти значения описывают текущую конфигурацию Gradle, но не подтверждают наличие проверенного релизного APK.
 
-## Open the project
+## Открытие проекта
 
-1. Clone or download the repository.
-2. Open the project root in Android Studio.
-3. Allow Gradle sync to complete.
-4. Install SDK components requested by Android Studio.
-5. Review Firebase configuration and local environment files.
-6. Run a debug build and install it on an emulator/device.
+1. Склонируйте репозиторий или скачайте архив проекта.
+2. Откройте корневую папку в Android Studio.
+3. Дождитесь завершения Gradle Sync.
+4. Установите компоненты SDK, которые запросит Android Studio.
+5. Проверьте конфигурацию Firebase и локальные файлы окружения.
+6. Запустите отладочную сборку и установите приложение на эмулятор или устройство.
 
-## Gemini configuration
+## Настройка Gemini
 
-The current source uses Firebase AI Logic and Gemini. Check the Firebase configuration expected by the project before running AI actions.
+Текущий исходный код использует Firebase AI Logic и Gemini. Перед запуском функций ИИ проверьте, какая конфигурация Firebase требуется проекту.
 
-- Keep private configuration out of Git.
-- Do not commit API keys, service-account files, debug tokens or signing keys.
-- Use `.env.example` only as a template; never replace it with real credentials.
-- Check Firebase App Check configuration for the environment in which the app is being tested.
+- Не храните приватную конфигурацию в Git.
+- Не добавляйте в репозиторий API-ключи, файлы сервисных аккаунтов, отладочные токены и ключи подписи.
+- Используйте `.env.example` только как шаблон. Не заменяйте его реальными секретами.
+- Проверьте настройку Firebase App Check для среды, в которой тестируется приложение.
 
-## Build commands
+## Команды сборки
 
-From the repository root:
+Запускайте команды из корневой папки репозитория:
 
 - Linux/macOS: `./gradlew assembleDebug`
 - Windows: `gradlew.bat assembleDebug`
-- Unit tests: `./gradlew test`
+- Модульные тесты: `./gradlew test`
 
-These are the expected commands. They are not a claim that the current commit has already built successfully. Record the first actionable Gradle error, JDK version, Android SDK version and operating system when reporting a failure.
+Это ожидаемые команды, а не утверждение, что текущий коммит уже успешно собран. При ошибке сохраните первую содержательную ошибку Gradle, версию JDK, Android SDK и операционную систему.
 
-## Device verification
+## Проверка на устройстве
 
-After a successful build, verify at least:
+После успешной сборки проверьте как минимум:
 
-1. App launch and first-run screen.
-2. URL entry, navigation, reload and back/forward.
-3. Regular and incognito tab creation/switching/closing.
-4. Bookmarks, history, downloads and clear-data behavior.
-5. Reader mode, text zoom, TTS and QR tools.
-6. Gemini AI streaming, errors, cancellation and page-context disclosure.
-7. Theme and wallpaper settings.
-8. No real credentials or secrets are preloaded.
+1. Запуск приложения и экран первого запуска.
+2. Ввод адреса, переходы, обновление и навигацию назад/вперёд.
+3. Создание, переключение и закрытие обычных вкладок и вкладок инкогнито.
+4. Закладки, историю, загрузки и очистку данных.
+5. Режим чтения, масштаб текста, озвучивание и QR-инструменты.
+6. Потоковую работу Gemini, ошибки, отмену и уведомление о передаче контекста страницы.
+7. Настройки тем и обоев.
+8. Отсутствие заранее заполненных настоящих паролей и секретов.
 
-## Signing and release
+## Подпись и публикация
 
-- Keep keystores and signing passwords outside version control.
-- Release signing is separate from local debug signing.
-- Do not publish an APK as a release until the build is reproducible and installation/runtime checks pass.
+- Храните keystore и пароли подписи вне системы контроля версий.
+- Подпись релиза отличается от локальной отладочной подписи.
+- Не публикуйте APK как релиз, пока сборка не станет воспроизводимой, а установка и работа приложения не будут проверены.
