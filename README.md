@@ -1,15 +1,16 @@
 <!-- LUMINA BROWSER · NEON GLASS -->
 <p align="center">
-  <img src="docs/assets/lumina-banner.svg" alt="Lumina Browser — a focused Android browser with contextual Gemini AI" width="100%" />
+  <img src="docs/assets/lumina-banner.svg" alt="Lumina Browser — Android browser with contextual AI" width="100%" />
 </p>
 
 <h1 align="center">LUMINA BROWSER</h1>
 <p align="center"><strong>Explore the web. Understand more. Stay in control.</strong></p>
-<p align="center">Android · Kotlin · Jetpack Compose · Material 3 · Android WebView · Gemini AI</p>
+<p align="center">Android · Kotlin · Jetpack Compose · Material 3 · WebView · Gemini AI</p>
 
 <p align="center">
   <a href="docs/FEATURES.md">Features</a> ·
-  <a href="docs/AI.md">AI &amp; Models</a> ·
+  <a href="docs/AI.md">AI architecture</a> ·
+  <a href="docs/LOCAL_AI_STATUS.md">Local AI status</a> ·
   <a href="docs/PRIVACY_SECURITY.md">Privacy &amp; Security</a> ·
   <a href="docs/BUILDING.md">Build</a> ·
   <a href="docs/PRODUCT_ROADMAP_RU_EN.md">Roadmap</a> ·
@@ -28,70 +29,68 @@
 
 ## What is Lumina?
 
-**Lumina** is an Android browser project built around a dark, glass-inspired interface and contextual AI tools. It combines everyday browsing with a Gemini-powered assistant that can work with text extracted from the currently open page.
+**Lumina** is an Android browser project built with Kotlin, Jetpack Compose and Android WebView. Its visual direction is **Neon Glass**: deep space surfaces, translucent panels, electric cyan and violet accents.
 
-The project is under active development. This repository describes the code currently present on the public `main` branch. A menu item, setting, mock entry, or roadmap item is not automatically proof of a complete production-ready feature.
+The public `main` branch currently includes browser navigation and tab workflows, personalization, reading utilities and a Gemini-powered assistant for working with the active page. The project is under active development; source presence does not automatically mean a feature is production-ready.
 
-## Highlights
+## Current highlights
 
-| Area | What is present in the current source |
+| Area | Current public source |
 |---|---|
-| **Browser** | Android WebView, address/search bar, back and forward navigation, reload, multiple tabs |
-| **Tab workflow** | Regular and incognito tabs, tab switcher, tab spaces, pinned-tab and recently-closed-tab state |
-| **Personalization** | Neon Glass styling, five theme palettes, bundled wallpapers, custom wallpaper selection, blur and dimming controls |
-| **Lumina Intellect** | Gemini cloud chat with page context, streaming responses, summaries, key facts, explanations, translation, comparisons, fact-check prompts and custom questions |
-| **Smart tasks** | Gemini-based extraction of actionable items from page text into a task list |
-| **Reading** | Reader mode, text zoom, text-to-speech helper |
-| **Utilities** | QR code tools, find-in-page, domain-linked notes |
-| **Browser panels** | Bookmarks, history, downloads and password-manager interface |
+| Browser | Android WebView, address/search field, navigation controls and multiple tabs |
+| Tab workflow | Regular/incognito tab state, tab spaces, pinned and recently closed tab state |
+| Personalization | Five theme palettes, bundled/custom wallpapers, blur and dimming controls |
+| Lumina Intellect | Firebase AI Logic / Gemini cloud chat with page context and streaming responses |
+| Smart tasks | Gemini-based extraction of actionable items into a structured task list |
+| Reading | Reader mode, text zoom and text-to-speech helper |
+| Utilities | QR tools, find-in-page and domain-linked notes |
+| Browser panels | Bookmarks, history, downloads and password-manager interface |
 
-For a capability-by-capability status and important caveats, read [Features](docs/FEATURES.md).
+See [Features](docs/FEATURES.md) for implementation notes and limitations.
 
-## Lumina Intellect: contextual AI
+## AI: cloud today, local direction next
 
-The public `main` branch currently integrates **Firebase AI Logic with Gemini**. Lumina extracts readable page text and can pass up to 15,000 characters of that text to Gemini for the selected action.
+### Current public implementation: Gemini cloud
 
-The current AI actions include:
-- Summarize a page and extract key points.
-- Explain content in simpler language.
-- Find key facts.
-- Translate the main content into Russian.
-- Compare a product, service or idea with alternatives.
-- Review claims for possible inaccuracies or manipulation.
-- Draft a message based on page content.
-- Answer a question using the page as context.
-- Extract tasks and steps into a structured list.
+The public `main` branch integrates Firebase AI Logic with Gemini. Lumina can summarize a page, extract key facts and tasks, explain or translate content, compare information, review claims and answer questions using the active page as context.
 
-**Important:** this is cloud AI, not offline inference. Page text is sent to the configured Gemini service when an AI action is run. Read [AI & Models](docs/AI.md) and [Privacy & Security](docs/PRIVACY_SECURITY.md) before using sensitive pages.
+For page-based requests, the current service can include up to 15,000 characters of extracted page text in the prompt. **That content is sent to the configured cloud AI service.** This is not offline inference. Review [AI architecture](docs/AI.md) and [Privacy & Security](docs/PRIVACY_SECURITY.md) before using sensitive pages.
 
-Local GGUF/LiteRT model execution is **not currently confirmed in the public `main` source tree**. It is not presented here as a shipped feature.
+### Local AI: prototype found in the project archive
 
-## Design direction
+A separate project ZIP supplied for review contains an on-device AI implementation prototype:
+- LiteRT-LM model loading for `.litertlm` files.
+- llama.cpp inference for `.gguf` files.
+- Model catalogue and model-file import/download management.
+- Qwen model entries, including small quantized variants.
+- A local AI interface and engine-selection code.
 
-Lumina uses a restrained **Neon Glass** visual language:
-- Deep space backgrounds: `#05060A` and blue-black surfaces.
+Those files are **not present in the public `main` branch reviewed for this update**. Their integration, build compatibility and runtime behavior have not been verified against the current public project. They are therefore documented as a prototype and planned integration, not as a feature users can currently download from this repository. See [Local AI status](docs/LOCAL_AI_STATUS.md).
+
+## Design direction — Neon Glass
+
+- Deep space backgrounds: `#05060A`.
 - Electric cyan: `#00D9FF`.
 - Violet: `#9B5CFF`.
 - Translucent panels, soft orbital lighting and rounded controls.
-- A mobile-first layout designed around Android touch interaction.
+- Mobile-first Android touch interaction.
 
-The repository banner is project artwork, not a screenshot of the running application.
+The repository banner is illustrative project artwork, not a screenshot of the running application.
 
 ## Technology
 
-- **Language:** Kotlin
-- **UI:** Jetpack Compose, Material 3
-- **Browser engine:** Android WebView
-- **AI integration:** Firebase AI Logic / Gemini
-- **Asynchronous work:** Kotlin coroutines and Flow
-- **Architecture:** ViewModel-driven UI state; project documentation describes an MVVM-oriented structure
-- **Build:** Gradle Kotlin DSL
+- Kotlin
+- Jetpack Compose and Material 3
+- Android WebView
+- Firebase AI Logic / Gemini cloud integration
+- Kotlin coroutines and Flow
+- Gradle Kotlin DSL
 
 ### Android configuration
 
 Values read from `app/build.gradle.kts`:
 
-| Setting | Current value |
+| Setting | Value |
 |---|---|
 | Application ID | `com.aistudio.luminabrowser.vxrqt` |
 | Namespace | `com.example` |
@@ -100,62 +99,52 @@ Values read from `app/build.gradle.kts`:
 | targetSdk | 36 |
 | versionCode | 1 |
 | versionName | 1.0 |
-| Java source/target compatibility | 11 |
+| Java compatibility | 11 |
 
-These are configuration values. They do not prove that the latest source has been built, signed, installed or tested on a device.
+These are configuration values, not proof of a successful build, signed release or device test.
 
-## Get started
+## Getting started
 
 1. Clone or download this repository.
 2. Open the project root in Android Studio.
 3. Install the Android SDK components requested by Gradle sync.
-4. Review the Firebase/Gemini configuration and local secrets setup.
+4. Configure Firebase/Gemini as described in the build documentation.
 5. Build and run a debug variant on an emulator or Android device.
 
-See [the build guide](docs/BUILDING.md) for details.
+See [Build guide](docs/BUILDING.md).
 
-## Current limitations to know about
+## Current limitations
 
-This section is deliberately direct. A polished README is not a substitute for working software.
+- **Cloud AI privacy:** page text is sent to Gemini when a page-context action runs. A complete explicit consent gate is not established by the reviewed source.
+- **Password manager:** the current interface includes demo/sample entries and in-memory state. It is not a verified encrypted vault. Do not store real credentials in this build.
+- **Ad blocking:** an on/off preference exists, but real request filtering is not verified in the reviewed public source.
+- **Persistence:** durable storage for several browser collections is not established.
+- **WebView transport security:** the manifest currently permits cleartext traffic and WebView uses mixed-content compatibility mode. This needs a security pass.
+- **Incognito:** reduced storage/cache behavior and history exclusion exist, but complete cookie/session isolation is not verified.
+- **Quality assurance:** documentation and source inspection are not a substitute for a clean build and device-level regression tests.
 
-- **Ad blocking:** the current source contains a saved on/off preference for an ad-block setting, but the reviewed public source does not contain a verified request-filtering implementation. Do not assume ads or trackers are actually blocked.
-- **Password manager:** the current screen and ViewModel expose password-entry UI, but the reviewed state is in memory and includes sample/demo entries. Encryption and durable secure storage are not verified. Do not store real credentials in this build.
-- **Persistence:** theme, search engine and the ad-block preference use SharedPreferences. Several other collections are held in ViewModel state; durable persistence across process death is not established by the reviewed source.
-- **WebView security:** the current manifest permits cleartext traffic and the WebView uses mixed-content compatibility mode. This needs a security pass before public production use.
-- **Incognito:** the browser avoids adding incognito navigations to the normal history and applies reduced WebView storage/cache settings, but complete cookie/session isolation has not been independently verified.
-- **Quality assurance:** documentation and source inspection are not equivalent to a successful Gradle build or real-device test.
-
-See [Privacy & Security](docs/PRIVACY_SECURITY.md) for the details and release blockers.
-
-## Screenshots
-
-The repository contains legacy visual assets under `public/assets/aistudio/`. They should be checked against the current build before being presented as up-to-date product screenshots. The banner above is illustrative artwork. See [the screenshot guide](docs/SCREENSHOTS.md).
+See [Privacy & Security](docs/PRIVACY_SECURITY.md) for findings and release blockers.
 
 ## Roadmap
 
-The next priorities are:
-1. Fix security and privacy fundamentals.
-2. Replace demo password data with a properly designed encrypted vault, or remove the password feature until it is ready.
+1. Fix privacy and WebView security fundamentals.
+2. Make password handling safe or disable it until ready.
 3. Implement and test real ad/tracker filtering, or remove the misleading control.
 4. Add durable storage and regression tests.
-5. Improve AI provider controls, disclosure and page-content consent.
-6. Evaluate local model support as a separate, clearly labeled offline capability.
+5. Improve transparency and consent for cloud AI.
+6. Port and verify the local AI prototype as a separate offline provider.
 
-The [roadmap document](docs/PRODUCT_ROADMAP_RU_EN.md) separates current implementation from planned work.
+The [roadmap](docs/PRODUCT_ROADMAP_RU_EN.md) separates current implementation from planned work.
 
 ## Contributing
 
-Issues and focused pull requests are welcome. Include:
-- Device model and Android version.
-- Steps to reproduce.
-- Expected and actual behavior.
-- Relevant logs with tokens, passwords, private URLs and personal data removed.
+Issues and focused pull requests are welcome. Include device/Android version, reproduction steps, expected and actual behavior, and relevant logs with secrets and personal data removed.
 
 Never commit API keys, Firebase service credentials, signing keys, real passwords or private user data.
 
 ## License
 
-No root-level `LICENSE` file was confirmed during this repository review. Until a license is added, do not assume the project is open-source or that reuse and redistribution are permitted.
+A root-level `LICENSE` file was not confirmed during this review. Until a license is added, do not assume that reuse or redistribution is permitted.
 
 ---
 
