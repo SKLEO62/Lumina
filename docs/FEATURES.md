@@ -1,5 +1,8 @@
 # Lumina Browser — feature status
 
+![Lumina Browser — feature map](assets/lumina-feature-map.svg)
+
+
 This page is based on the source currently present on the public `main` branch, with a separate note about the local-AI prototype found in the supplied ZIP archive. It distinguishes visible UI and code paths from behavior that has not been verified end to end.
 
 ## Browser and navigation
