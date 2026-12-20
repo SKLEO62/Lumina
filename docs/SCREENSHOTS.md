@@ -5,7 +5,7 @@
 
 ## Visual identity
 
-The current repository banner is original Neon Glass project artwork stored at `docs/assets/lumina-banner.svg`. It illustrates the browser concept and AI panel; it is **not** a screenshot of the running app.
+The repository now uses a coordinated Neon Glass SVG set: `lumina-banner.svg` (browser hero), `lumina-ai.svg` (Gemini cloud assistant), `lumina-local-ai.svg` (local inference prototype) and `lumina-feature-map.svg` (browser feature overview). These are illustrative project graphics, **not** screenshots of the running app.
 
 ## Existing image assets
 
