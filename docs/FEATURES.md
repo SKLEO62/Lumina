@@ -1,91 +1,90 @@
-# Lumina Browser — feature status
+# Lumina Browser — состояние возможностей
 
-![Lumina Browser — feature map](assets/lumina-feature-map.svg)
+![Lumina Browser — карта возможностей](assets/lumina-feature-map.svg)
 
+Документ основан на исходном коде публичной ветки `main`. Отдельно отмечен прототип локального ИИ из предоставленного ZIP-архива. Здесь различаются элементы интерфейса и программные пути, обнаруженные в коде, и поведение, которое ещё не проверено полностью.
 
-This page is based on the source currently present on the public `main` branch, with a separate note about the local-AI prototype found in the supplied ZIP archive. It distinguishes visible UI and code paths from behavior that has not been verified end to end.
+## Браузер и навигация
 
-## Browser and navigation
+- Отображение сайтов через Android WebView.
+- Адресная строка и поле поиска, кнопки навигации.
+- Переход назад и вперёд, обновление и загрузка адреса.
+- Несколько обычных вкладок и вкладок инкогнито.
+- Переключатель вкладок, пространства вкладок, закреплённые и недавно закрытые вкладки.
+- Поиск по открытой странице.
+- Режим пользовательского агента для настольных сайтов и настройка масштаба текста.
+- Обработчик запросов на загрузку файлов из WebView.
 
-- Android WebView-based page rendering.
-- Address/search field and navigation controls.
-- Back, forward, reload and URL loading.
-- Multiple regular and incognito tabs.
-- Tab switcher, tab spaces, pinned-tab and recently-closed-tab state.
-- Find-in-page.
-- Desktop user-agent mode and text zoom controls.
-- Download listener that receives download requests from WebView.
+## Главный экран и персонализация
 
-## Start screen and personalization
+- Тёмный визуальный стиль Neon Glass.
+- Пять цветовых тем Material 3: Obsidian, Neon, Deep Space, Emerald и Light.
+- Встроенные космические и абстрактные обои.
+- Выбор пользовательских обоев.
+- Настройки размытия и затемнения фона.
+- Экран приветствия и первоначальной настройки.
 
-- Neon Glass dark visual direction.
-- Five Material 3 palettes: Obsidian, Neon, Deep Space, Emerald and Light.
-- Bundled cosmic/abstract wallpapers.
-- Custom wallpaper path selection.
-- Wallpaper blur and dimming controls.
-- Welcome/onboarding screen.
+## Lumina Intellect — облачный ИИ Gemini
 
-## Lumina Intellect — Gemini cloud AI
+Текущий публичный ИИ-сервис использует Firebase AI Logic и Gemini.
 
-The current public AI service uses Firebase AI Logic and Gemini.
+В исходном коде предусмотрены действия:
+- краткий пересказ содержимого страницы;
+- поиск ключевых фактов;
+- объяснение текста простыми словами;
+- перевод основного содержания на русский;
+- подготовка черновика сообщения;
+- сравнение темы страницы с альтернативами;
+- анализ утверждений и запрос на проверку фактов;
+- диалог с учётом активной страницы;
+- извлечение задач в структурированный список.
 
-Available action types in the source:
-- Summarize page content.
-- Find key facts.
-- Explain content in simpler language.
-- Translate the main content into Russian.
-- Draft a message.
-- Compare the page subject with alternatives.
-- Fact-check/review claims.
-- Chat about the active page.
-- Extract actionable tasks into structured items.
+Перед добавлением в запрос Gemini текст страницы ограничивается 15 000 символов. Извлечение задач использует запрос структурированного JSON и отображает полученные элементы в интерфейсе задач.
 
-Page text is limited to 15,000 characters before it is added to the Gemini prompt. Task extraction requests structured JSON and displays extracted items in the task UI.
+**Это облачная обработка.** Выполнение локальных моделей и автономная работа ИИ не обнаружены в проверенной публичной ветке.
 
-**This is cloud inference.** Local/offline model execution is not present in the reviewed public source tree.
+## Локальный ИИ — прототип из ZIP, не интегрированный в публичную ветку
 
-## Local AI — prototype in supplied ZIP, not integrated in public main
+В предоставленном ZIP найдены исходники подсистемы локальных моделей:
 
-The supplied ZIP contains source files for a local model subsystem:
+- оболочка LiteRT-LM для файлов `.litertlm`;
+- оболочка llama.cpp для файлов `.gguf`;
+- каталог моделей с записями Qwen;
+- загрузка и импорт моделей, проверка заголовка файла;
+- интерфейс управления локальными моделями.
 
-- LiteRT-LM engine wrapper for `.litertlm` files.
-- llama.cpp engine wrapper for `.gguf` files.
-- Model catalogue with Qwen model entries.
-- Model download/import repository and file-header detection.
-- Local AI model-management UI.
+В архиве описаны выбор GPU/CPU, проверки целостности моделей и переключение между локальным и облачным режимами. Это сведения из архива, а не подтверждённый результат сборки или запуска. Соответствующие исходники не обнаружены в публичной ветке `main` при проверке.
 
-The archive documents GPU/CPU selection, model integrity checks and local/cloud selection. Those are archive-level implementation claims, not a verified build or runtime result. The corresponding source files were not found in the public `main` branch during this review.
+Статус: **прототип найден в архиве; требуется перенос и проверка**. Подробности: [Статус локального ИИ](LOCAL_AI_STATUS.md).
 
-Status: **prototype available in archive; porting and verification required**. Details: [Local AI status](LOCAL_AI_STATUS.md).
+## Чтение и инструменты
 
-## Reading and utilities
+- Режим чтения.
+- Вспомогательная функция озвучивания текста.
+- Экран и инструменты QR-кодов.
+- Интерфейс заметок, связанных с доменом.
+- Панели закладок и истории.
+- Панель загрузок.
+- Интерфейс менеджера паролей.
 
-- Reader-mode view.
-- Text-to-speech helper.
-- QR code screen/tools.
-- Domain-linked notes UI.
-- Bookmarks and history panels.
-- Downloads panel.
-- Password-manager interface.
+## Важные ограничения реализации
 
-## Important implementation status
-
-| Feature | What source review confirms | What is not confirmed |
+| Функция | Что подтверждает проверка исходников | Что пока не подтверждено |
 |---|---|---|
-| Ad blocker | An on/off preference is shown and stored | Request interception, filter lists and actual blocking |
-| Password manager | Add/list/delete UI and password generator | Encrypted storage, durable persistence, safe autofill and production security |
-| Bookmarks/history/notes/downloads | UI and ViewModel state exist | Reliable persistence across process death |
-| Incognito | Incognito tab state, reduced WebView storage/cache settings, history exclusion | Complete cookie, service-worker and session isolation |
-| Gemini AI | Firebase AI Logic integration and page-context prompts | Explicit per-action consent flow and complete privacy controls |
-| Downloads | WebView download callback and UI panel | End-to-end download reliability across devices |
-| Local AI | Engine/catalogue/download code exists in supplied archive | Presence in public main, clean build, device inference, offline behavior and no-cloud fallback |
+| Блокировка рекламы | Есть переключатель и сохранение настройки | Перехват запросов, списки фильтров и фактическая блокировка |
+| Менеджер паролей | Интерфейс добавления, списка, удаления и генератор паролей | Шифрование, надёжное хранение, безопасное автозаполнение и готовность к реальным паролям |
+| Закладки, история, заметки, загрузки | Есть интерфейс и состояние во ViewModel | Надёжное сохранение после завершения процесса |
+| Инкогнито | Состояние вкладок, часть ограничений WebView и исключение из обычной истории | Полная изоляция cookies, service workers и сессий |
+| Gemini AI | Интеграция Firebase AI Logic и запросы с контекстом страницы | Явное согласие перед каждой передачей и полный набор настроек приватности |
+| Загрузки | Обработчик WebView и панель загрузок | Надёжная работа полного цикла на разных устройствах |
+| Локальный ИИ | Код движков, каталога и загрузки есть в архиве | Наличие в публичной ветке, чистая сборка, запуск на устройстве и автономная работа |
 
-## Theme and visual system
+## Темы и визуальная система
 
-- Dark space surfaces and glass-like panels.
-- Cyan accent `#00D9FF`.
-- Violet accent `#9B5CFF`.
-- Rounded Material 3 controls.
-- Responsive Compose layouts.
+- Тёмные космические поверхности и стеклянные панели.
+- Бирюзовый акцент: `#00D9FF`.
+- Фиолетовый акцент: `#9B5CFF`.
+- Скруглённые элементы Material 3.
+- Адаптивные интерфейсы Jetpack Compose.
 
-Feature presence in source does not guarantee production readiness. See [Privacy & Security](PRIVACY_SECURITY.md), [AI architecture](AI.md) and the [roadmap](PRODUCT_ROADMAP_RU_EN.md).
+Наличие функции в исходниках не гарантирует её готовность к повседневному использованию. См. [Приватность и безопасность](PRIVACY_SECURITY.md), [Архитектуру ИИ](AI.md) и [План развития](PRODUCT_ROADMAP_RU_EN.md).
