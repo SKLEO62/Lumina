@@ -1,5 +1,8 @@
 # Lumina Intellect — AI architecture and model status
 
+![Lumina Intellect — contextual AI architecture](assets/lumina-ai.svg)
+
+
 ## Current public implementation
 
 The public `main` branch integrates **Firebase AI Logic with Gemini** through:
