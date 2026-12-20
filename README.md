@@ -1,151 +1,151 @@
 <!-- LUMINA BROWSER · NEON GLASS -->
 <p align="center">
-  <img src="docs/assets/lumina-banner.svg" alt="Lumina Browser — Android browser with contextual AI" width="100%" />
+  <img src="docs/assets/lumina-banner.svg" alt="Lumina — браузер для Android с контекстным ИИ" width="100%" />
 </p>
 
 <h1 align="center">LUMINA BROWSER</h1>
-<p align="center"><strong>Explore the web. Understand more. Stay in control.</strong></p>
+<p align="center"><strong>Исследуй интернет. Понимай больше. Контролируй своё пространство.</strong></p>
 <p align="center">Android · Kotlin · Jetpack Compose · Material 3 · WebView · Gemini AI</p>
 
 <p align="center">
-  <a href="docs/FEATURES.md">Features</a> ·
-  <a href="docs/AI.md">AI architecture</a> ·
-  <a href="docs/LOCAL_AI_STATUS.md">Local AI status</a> ·
-  <a href="docs/PRIVACY_SECURITY.md">Privacy &amp; Security</a> ·
-  <a href="docs/BUILDING.md">Build</a> ·
-  <a href="docs/PRODUCT_ROADMAP_RU_EN.md">Roadmap</a> ·
-  <a href="docs/OVERVIEW_RU.md">Русский</a>
+  <a href="docs/FEATURES.md">Возможности</a> ·
+  <a href="docs/AI.md">Архитектура ИИ</a> ·
+  <a href="docs/LOCAL_AI_STATUS.md">Локальный ИИ</a> ·
+  <a href="docs/PRIVACY_SECURITY.md">Приватность и безопасность</a> ·
+  <a href="docs/BUILDING.md">Сборка</a> ·
+  <a href="docs/PRODUCT_ROADMAP_RU_EN.md">План развития</a> ·
+  <a href="docs/SCREENSHOTS.md">Изображения проекта</a>
 </p>
 
 <p align="center">
-  <img alt="Platform" src="https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white" />
-  <img alt="Language" src="https://img.shields.io/badge/language-Kotlin-7F52FF?logo=kotlin&logoColor=white" />
-  <img alt="UI" src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4" />
-  <img alt="AI" src="https://img.shields.io/badge/AI-Gemini%20Cloud-8B5CF6" />
-  <img alt="Status" src="https://img.shields.io/badge/status-active%20development-00B8D9" />
+  <img alt="Платформа" src="https://img.shields.io/badge/платформа-Android-3DDC84?logo=android&logoColor=white" />
+  <img alt="Язык" src="https://img.shields.io/badge/язык-Kotlin-7F52FF?logo=kotlin&logoColor=white" />
+  <img alt="Интерфейс" src="https://img.shields.io/badge/интерфейс-Jetpack%20Compose-4285F4" />
+  <img alt="ИИ" src="https://img.shields.io/badge/ИИ-Gemini%20Cloud-8B5CF6" />
+  <img alt="Статус" src="https://img.shields.io/badge/статус-разработка-00B8D9" />
 </p>
 
 ---
 
-## What is Lumina?
+## Что такое Lumina
 
-**Lumina** is an Android browser project built with Kotlin, Jetpack Compose and Android WebView. Its visual direction is **Neon Glass**: deep space surfaces, translucent panels, electric cyan and violet accents.
+**Lumina** — проект браузера для Android на Kotlin, Jetpack Compose и Android WebView. Его визуальный стиль называется **Neon Glass**: глубокие тёмные оттенки, полупрозрачные панели, яркие бирюзовые и фиолетовые акценты.
 
-The public `main` branch currently includes browser navigation and tab workflows, personalization, reading utilities and a Gemini-powered assistant for working with the active page. The project is under active development; source presence does not automatically mean a feature is production-ready.
+В публичной ветке `main` находятся функции навигации и работы со вкладками, персонализация, инструменты чтения и ИИ-помощник Gemini для работы с содержимым открытой страницы. Проект развивается. Наличие элемента интерфейса или исходного кода само по себе не означает, что функция полностью готова к повседневному использованию.
 
-## Current highlights
+## Основные возможности публичной версии
 
-| Area | Current public source |
+| Раздел | Что обнаружено в исходном коде |
 |---|---|
-| Browser | Android WebView, address/search field, navigation controls and multiple tabs |
-| Tab workflow | Regular/incognito tab state, tab spaces, pinned and recently closed tab state |
-| Personalization | Five theme palettes, bundled/custom wallpapers, blur and dimming controls |
-| Lumina Intellect | Firebase AI Logic / Gemini cloud chat with page context and streaming responses |
-| Smart tasks | Gemini-based extraction of actionable items into a structured task list |
-| Reading | Reader mode, text zoom and text-to-speech helper |
-| Utilities | QR tools, find-in-page and domain-linked notes |
-| Browser panels | Bookmarks, history, downloads and password-manager interface |
+| Браузер | Android WebView, адресная строка и поиск, навигация, несколько вкладок |
+| Вкладки | Обычные и инкогнито-вкладки, пространства вкладок, закрепление и список недавно закрытых |
+| Персонализация | Пять цветовых тем, встроенные и пользовательские обои, размытие и затемнение |
+| Lumina Intellect | Облачный чат Firebase AI Logic / Gemini с контекстом активной страницы и потоковой выдачей |
+| Умные задачи | Извлечение задач из содержимого страницы в структурированный список |
+| Чтение | Режим чтения, масштаб текста и озвучивание текста |
+| Инструменты | QR-инструменты, поиск по странице и заметки, связанные с доменом |
+| Панели браузера | Закладки, история, загрузки и интерфейс менеджера паролей |
 
-See [Features](docs/FEATURES.md) for implementation notes and limitations.
+Подробности и ограничения собраны в разделе [Возможности](docs/FEATURES.md).
 
-## AI: cloud today, local direction next
+## Искусственный интеллект: облачный сейчас, локальный — в планах
 
-### Current public implementation: Gemini cloud
+### Текущая реализация: Gemini в облаке
 
-The public `main` branch integrates Firebase AI Logic with Gemini. Lumina can summarize a page, extract key facts and tasks, explain or translate content, compare information, review claims and answer questions using the active page as context.
+Публичная ветка использует Firebase AI Logic и Gemini. Помощник может кратко пересказывать страницу, выделять факты и задачи, объяснять и переводить текст, сравнивать сведения, анализировать утверждения и отвечать на вопросы с учётом открытой страницы.
 
-For page-based requests, the current service can include up to 15,000 characters of extracted page text in the prompt. **That content is sent to the configured cloud AI service.** This is not offline inference. Review [AI architecture](docs/AI.md) and [Privacy & Security](docs/PRIVACY_SECURITY.md) before using sensitive pages.
+Для запросов с контекстом в текущем сервисе может использоваться до 15 000 символов извлечённого текста страницы. **Этот текст передаётся настроенному облачному ИИ-сервису.** Это не автономная работа без интернета. Перед использованием ИИ на конфиденциальных страницах прочитайте [описание архитектуры ИИ](docs/AI.md) и [раздел о приватности](docs/PRIVACY_SECURITY.md).
 
-### Local AI: prototype found in the project archive
+### Локальный ИИ: прототип из отдельного ZIP-архива
 
-A separate project ZIP supplied for review contains an on-device AI implementation prototype:
-- LiteRT-LM model loading for `.litertlm` files.
-- llama.cpp inference for `.gguf` files.
-- Model catalogue and model-file import/download management.
-- Qwen model entries, including small quantized variants.
-- A local AI interface and engine-selection code.
+В предоставленном архиве проекта найдены исходники отдельной подсистемы локального ИИ:
+- загрузка моделей LiteRT-LM в формате `.litertlm`;
+- запуск GGUF-моделей через llama.cpp;
+- каталог моделей, импорт и загрузка файлов;
+- записи моделей Qwen, включая небольшие квантованные варианты;
+- интерфейс управления моделями и выбором движка.
 
-Those files are **not present in the public `main` branch reviewed for this update**. Their integration, build compatibility and runtime behavior have not been verified against the current public project. They are therefore documented as a prototype and planned integration, not as a feature users can currently download from this repository. See [Local AI status](docs/LOCAL_AI_STATUS.md).
+Эти исходники **не обнаружены в публичной ветке `main`**, проверенной при подготовке документации. Их перенос, совместимость со сборкой и работа на устройстве не подтверждены. Поэтому локальный ИИ описан как прототип, а не как функция доступной версии браузера. Подробности: [Статус локального ИИ](docs/LOCAL_AI_STATUS.md).
 
-## Design direction — Neon Glass
+## Визуальный стиль Neon Glass
 
-- Deep space backgrounds: `#05060A`.
-- Electric cyan: `#00D9FF`.
-- Violet: `#9B5CFF`.
-- Translucent panels, soft orbital lighting and rounded controls.
-- Mobile-first Android touch interaction.
+- Тёмный космический фон: `#05060A`.
+- Электрический бирюзовый: `#00D9FF`.
+- Фиолетовый: `#9B5CFF`.
+- Полупрозрачные панели, мягкое свечение и скруглённые элементы.
+- Интерфейс с приоритетом управления на сенсорном экране.
 
-The repository banner is illustrative project artwork, not a screenshot of the running application.
+Баннеры репозитория — иллюстрации концепции проекта, а не снимки работающего приложения.
 
-## Technology
+## Технологии
 
 - Kotlin
-- Jetpack Compose and Material 3
+- Jetpack Compose и Material 3
 - Android WebView
-- Firebase AI Logic / Gemini cloud integration
-- Kotlin coroutines and Flow
+- Firebase AI Logic / Gemini (облачный ИИ)
+- Kotlin Coroutines и Flow
 - Gradle Kotlin DSL
 
-### Android configuration
+### Конфигурация Android
 
-Values read from `app/build.gradle.kts`:
+Параметры из `app/build.gradle.kts`:
 
-| Setting | Value |
+| Параметр | Значение |
 |---|---|
 | Application ID | `com.aistudio.luminabrowser.vxrqt` |
 | Namespace | `com.example` |
 | minSdk | 24 |
-| compileSdk | 36 (minor API level 1) |
+| compileSdk | 36 (уровень API 36.1) |
 | targetSdk | 36 |
 | versionCode | 1 |
 | versionName | 1.0 |
-| Java compatibility | 11 |
+| Совместимость Java | 11 |
 
-These are configuration values, not proof of a successful build, signed release or device test.
+Это значения конфигурации Gradle, а не подтверждение успешной сборки, подписи релиза или проверки на устройстве.
 
-## Getting started
+## Как открыть проект
 
-1. Clone or download this repository.
-2. Open the project root in Android Studio.
-3. Install the Android SDK components requested by Gradle sync.
-4. Configure Firebase/Gemini as described in the build documentation.
-5. Build and run a debug variant on an emulator or Android device.
+1. Склонируйте репозиторий или скачайте его архив.
+2. Откройте корневую папку проекта в Android Studio.
+3. Установите компоненты Android SDK, которые запросит Gradle Sync.
+4. Настройте Firebase/Gemini согласно инструкции по сборке.
+5. Соберите и запустите отладочную версию на эмуляторе или Android-устройстве.
 
-See [Build guide](docs/BUILDING.md).
+Инструкция: [Сборка проекта](docs/BUILDING.md).
 
-## Current limitations
+## Известные ограничения
 
-- **Cloud AI privacy:** page text is sent to Gemini when a page-context action runs. A complete explicit consent gate is not established by the reviewed source.
-- **Password manager:** the current interface includes demo/sample entries and in-memory state. It is not a verified encrypted vault. Do not store real credentials in this build.
-- **Ad blocking:** an on/off preference exists, but real request filtering is not verified in the reviewed public source.
-- **Persistence:** durable storage for several browser collections is not established.
-- **WebView transport security:** the manifest currently permits cleartext traffic and WebView uses mixed-content compatibility mode. This needs a security pass.
-- **Incognito:** reduced storage/cache behavior and history exclusion exist, but complete cookie/session isolation is not verified.
-- **Quality assurance:** documentation and source inspection are not a substitute for a clean build and device-level regression tests.
+- **Передача данных облачному ИИ:** при запуске действия с контекстом страницы её текст отправляется в Gemini. В проверенном коде не подтверждён полноценный запрос согласия перед каждой такой передачей.
+- **Менеджер паролей:** интерфейс содержит демонстрационные записи и использует состояние в памяти. Это не проверенное зашифрованное хранилище. Не сохраняйте здесь реальные пароли.
+- **Блокировка рекламы:** есть переключатель, но реальная фильтрация сетевых запросов в публичном исходном коде не подтверждена.
+- **Сохранение данных:** надёжное хранение ряда коллекций после завершения процесса не подтверждено.
+- **Безопасность WebView:** манифест разрешает незашифрованный HTTP-трафик, а WebView использует режим совместимости со смешанным содержимым. Это требует исправления.
+- **Инкогнито:** часть настроек хранения и истории ограничена, но полная изоляция cookies и сессий не подтверждена.
+- **Проверка качества:** чтение исходников и документации не заменяет чистую сборку и регрессионные испытания на устройстве.
 
-See [Privacy & Security](docs/PRIVACY_SECURITY.md) for findings and release blockers.
+Подробности и блокирующие выпуск задачи: [Приватность и безопасность](docs/PRIVACY_SECURITY.md).
 
-## Roadmap
+## План развития
 
-1. Fix privacy and WebView security fundamentals.
-2. Make password handling safe or disable it until ready.
-3. Implement and test real ad/tracker filtering, or remove the misleading control.
-4. Add durable storage and regression tests.
-5. Improve transparency and consent for cloud AI.
-6. Port and verify the local AI prototype as a separate offline provider.
+1. Усилить безопасность WebView и защиту данных.
+2. Убрать демонстрационные пароли и подготовить безопасное хранилище либо отключить сохранение паролей.
+3. Реализовать и проверить фильтрацию рекламы или убрать неподтверждённое обещание.
+4. Добавить надёжное хранение данных и регрессионные тесты.
+5. Сделать передачу данных облачному ИИ прозрачной и управляемой.
+6. Перенести и проверить локальный ИИ как отдельный автономный режим.
 
-The [roadmap](docs/PRODUCT_ROADMAP_RU_EN.md) separates current implementation from planned work.
+[План развития](docs/PRODUCT_ROADMAP_RU_EN.md) разделяет существующие функции и будущие задачи.
 
-## Contributing
+## Участие в проекте
 
-Issues and focused pull requests are welcome. Include device/Android version, reproduction steps, expected and actual behavior, and relevant logs with secrets and personal data removed.
+Будут полезны сообщения об ошибках и небольшие целевые изменения. При описании проблемы укажите модель устройства, версию Android, шаги воспроизведения, ожидаемое и фактическое поведение, а также относящиеся к ошибке журналы без секретов и личных данных.
 
-Never commit API keys, Firebase service credentials, signing keys, real passwords or private user data.
+Не добавляйте в репозиторий API-ключи, Firebase credentials, ключи подписи, настоящие пароли и личные данные.
 
-## License
+## Лицензия
 
-A root-level `LICENSE` file was not confirmed during this review. Until a license is added, do not assume that reuse or redistribution is permitted.
+На момент проверки корневой файл `LICENSE` не обнаружен. Пока лицензия не добавлена, не следует считать, что повторное использование или распространение кода разрешено.
 
 ---
 
-<p align="center"><sub>Made for curious minds, calmer browsing, and a little cosmic glow.</sub></p>
+<p align="center"><sub>Для любознательных людей, спокойного просмотра интернета и немного космического свечения.</sub></p>
