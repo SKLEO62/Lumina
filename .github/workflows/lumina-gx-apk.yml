@@ -1,0 +1,55 @@
+name: Lumina GX Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "Lumina-GX-APPROVED-UPDATE.zip"
+      - ".github/workflows/lumina-gx-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-36" \
+            "platforms;android-36.1" \
+            "build-tools;36.0.0"
+
+      - name: Prepare approved source
+        run: |
+          test -f Lumina-GX-APPROVED-UPDATE.zip
+          mkdir -p build-src
+          unzip -q Lumina-GX-APPROVED-UPDATE.zip -d build-src
+          test -f build-src/Lumina-AI-PRO-Integrated-Source/gradlew
+          chmod +x build-src/Lumina-AI-PRO-Integrated-Source/gradlew
+
+      - name: Build debug APK
+        working-directory: build-src/Lumina-AI-PRO-Integrated-Source
+        run: ./gradlew --no-daemon --stacktrace assembleDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lumina-GX-debug-APK
+          path: build-src/Lumina-AI-PRO-Integrated-Source/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
